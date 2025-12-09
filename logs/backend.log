@@ -1,0 +1,480 @@
+2025-12-08 12:31:07,162 | INFO | app | REQUEST START GET / from 127.0.0.1
+2025-12-08 12:31:07,166 | INFO | app | REQUEST END GET / -> 200
+2025-12-08 12:31:07,170 | INFO | app | REQUEST START POST /bmi/ from 127.0.0.1
+2025-12-08 12:31:07,176 | INFO | bmi_router | Calculating BMI {'height_cm': 175.0, 'weight_kg': 70.0, 'age': 25, 'gender': 'male'}
+2025-12-08 12:31:07,177 | INFO | app | REQUEST END POST /bmi/ -> 200
+2025-12-08 12:31:07,181 | INFO | app | REQUEST START POST /exercise/ from 127.0.0.1
+2025-12-08 12:31:07,183 | INFO | exercise_router | Exercise request: {'gender': 'male', 'goal': 'lose_weight', 'bmi_category': 'normal'}
+2025-12-08 12:31:07,183 | INFO | ml_predictor | Loading models from C:\Users\Universal Computer\Desktop\fypbackend\ml\models
+2025-12-08 12:31:17,345 | INFO | ml_predictor | Exercise model loaded successfully
+2025-12-08 12:31:17,357 | INFO | ml_predictor | Meal model loaded successfully
+2025-12-08 12:31:17,371 | INFO | ml_predictor | Encoders loaded successfully
+2025-12-08 12:31:17,372 | WARNING | ml_predictor | No encoder found for gender
+2025-12-08 12:31:17,372 | WARNING | ml_predictor | No encoder found for goal
+2025-12-08 12:31:17,373 | WARNING | ml_predictor | No encoder found for bmi_category
+2025-12-08 12:31:17,376 | ERROR | ml_predictor | Exercise prediction error: Found array with 0 feature(s) (shape=(1, 0)) while a minimum of 1 is required by DecisionTreeClassifier.
+Traceback (most recent call last):
+  File "C:\Users\Universal Computer\Desktop\fypbackend\ml\predictor.py", line 103, in predict_exercise
+    prediction = self.exercise_model.predict(encoded)
+  File "C:\Users\Universal Computer\Desktop\fypbackend\env\Lib\site-packages\sklearn\tree\_classes.py", line 530, in predict
+    X = self._validate_X_predict(X, check_input)
+  File "C:\Users\Universal Computer\Desktop\fypbackend\env\Lib\site-packages\sklearn\tree\_classes.py", line 489, in _validate_X_predict
+    X = validate_data(
+        self,
+    ...<4 lines>...
+        ensure_all_finite=ensure_all_finite,
+    )
+  File "C:\Users\Universal Computer\Desktop\fypbackend\env\Lib\site-packages\sklearn\utils\validation.py", line 2954, in validate_data
+    out = check_array(X, input_name="X", **check_params)
+  File "C:\Users\Universal Computer\Desktop\fypbackend\env\Lib\site-packages\sklearn\utils\validation.py", line 1137, in check_array
+    raise ValueError(
+    ...<3 lines>...
+    )
+ValueError: Found array with 0 feature(s) (shape=(1, 0)) while a minimum of 1 is required by DecisionTreeClassifier.
+2025-12-08 12:31:17,381 | ERROR | exercise_router | Exercise prediction failed
+Traceback (most recent call last):
+  File "C:\Users\Universal Computer\Desktop\fypbackend\routers\exercise.py", line 26, in predict_exercise
+    pred = predictor.predict_exercise(payload.gender, payload.goal, payload.bmi_category)
+  File "C:\Users\Universal Computer\Desktop\fypbackend\ml\predictor.py", line 103, in predict_exercise
+    prediction = self.exercise_model.predict(encoded)
+  File "C:\Users\Universal Computer\Desktop\fypbackend\env\Lib\site-packages\sklearn\tree\_classes.py", line 530, in predict
+    X = self._validate_X_predict(X, check_input)
+  File "C:\Users\Universal Computer\Desktop\fypbackend\env\Lib\site-packages\sklearn\tree\_classes.py", line 489, in _validate_X_predict
+    X = validate_data(
+        self,
+    ...<4 lines>...
+        ensure_all_finite=ensure_all_finite,
+    )
+  File "C:\Users\Universal Computer\Desktop\fypbackend\env\Lib\site-packages\sklearn\utils\validation.py", line 2954, in validate_data
+    out = check_array(X, input_name="X", **check_params)
+  File "C:\Users\Universal Computer\Desktop\fypbackend\env\Lib\site-packages\sklearn\utils\validation.py", line 1137, in check_array
+    raise ValueError(
+    ...<3 lines>...
+    )
+ValueError: Found array with 0 feature(s) (shape=(1, 0)) while a minimum of 1 is required by DecisionTreeClassifier.
+2025-12-08 12:31:17,385 | INFO | app | REQUEST END POST /exercise/ -> 500
+2025-12-08 12:31:17,389 | INFO | app | REQUEST START POST /meal/ from 127.0.0.1
+2025-12-08 12:31:17,391 | INFO | meal_router | Meal request: {'gender': 'female', 'goal': 'gain_muscle', 'bmi_category': 'normal'}
+2025-12-08 12:31:17,391 | WARNING | ml_predictor | No encoder found for gender
+2025-12-08 12:31:17,391 | WARNING | ml_predictor | No encoder found for goal
+2025-12-08 12:31:17,391 | WARNING | ml_predictor | No encoder found for bmi_category
+2025-12-08 12:31:17,392 | ERROR | ml_predictor | Meal prediction error: Found array with 0 feature(s) (shape=(1, 0)) while a minimum of 1 is required by DecisionTreeClassifier.
+Traceback (most recent call last):
+  File "C:\Users\Universal Computer\Desktop\fypbackend\ml\predictor.py", line 127, in predict_meal
+    prediction = self.meal_model.predict(encoded)
+  File "C:\Users\Universal Computer\Desktop\fypbackend\env\Lib\site-packages\sklearn\tree\_classes.py", line 530, in predict
+    X = self._validate_X_predict(X, check_input)
+  File "C:\Users\Universal Computer\Desktop\fypbackend\env\Lib\site-packages\sklearn\tree\_classes.py", line 489, in _validate_X_predict
+    X = validate_data(
+        self,
+    ...<4 lines>...
+        ensure_all_finite=ensure_all_finite,
+    )
+  File "C:\Users\Universal Computer\Desktop\fypbackend\env\Lib\site-packages\sklearn\utils\validation.py", line 2954, in validate_data
+    out = check_array(X, input_name="X", **check_params)
+  File "C:\Users\Universal Computer\Desktop\fypbackend\env\Lib\site-packages\sklearn\utils\validation.py", line 1137, in check_array
+    raise ValueError(
+    ...<3 lines>...
+    )
+ValueError: Found array with 0 feature(s) (shape=(1, 0)) while a minimum of 1 is required by DecisionTreeClassifier.
+2025-12-08 12:31:17,393 | ERROR | meal_router | Meal prediction failed
+Traceback (most recent call last):
+  File "C:\Users\Universal Computer\Desktop\fypbackend\routers\meal.py", line 26, in predict_meal
+    pred = predictor.predict_meal(payload.gender, payload.goal, payload.bmi_category)
+  File "C:\Users\Universal Computer\Desktop\fypbackend\ml\predictor.py", line 127, in predict_meal
+    prediction = self.meal_model.predict(encoded)
+  File "C:\Users\Universal Computer\Desktop\fypbackend\env\Lib\site-packages\sklearn\tree\_classes.py", line 530, in predict
+    X = self._validate_X_predict(X, check_input)
+  File "C:\Users\Universal Computer\Desktop\fypbackend\env\Lib\site-packages\sklearn\tree\_classes.py", line 489, in _validate_X_predict
+    X = validate_data(
+        self,
+    ...<4 lines>...
+        ensure_all_finite=ensure_all_finite,
+    )
+  File "C:\Users\Universal Computer\Desktop\fypbackend\env\Lib\site-packages\sklearn\utils\validation.py", line 2954, in validate_data
+    out = check_array(X, input_name="X", **check_params)
+  File "C:\Users\Universal Computer\Desktop\fypbackend\env\Lib\site-packages\sklearn\utils\validation.py", line 1137, in check_array
+    raise ValueError(
+    ...<3 lines>...
+    )
+ValueError: Found array with 0 feature(s) (shape=(1, 0)) while a minimum of 1 is required by DecisionTreeClassifier.
+2025-12-08 12:31:17,396 | INFO | app | REQUEST END POST /meal/ -> 500
+2025-12-08 12:31:17,403 | INFO | app | REQUEST START POST /recommend/ from 127.0.0.1
+2025-12-08 12:31:17,404 | INFO | recommend_router | Recommend request: {'gender': 'male', 'goal': 'improve_fitness', 'bmi_category': 'overweight'}
+2025-12-08 12:31:17,405 | WARNING | ml_predictor | No encoder found for gender
+2025-12-08 12:31:17,405 | WARNING | ml_predictor | No encoder found for goal
+2025-12-08 12:31:17,405 | WARNING | ml_predictor | No encoder found for bmi_category
+2025-12-08 12:31:17,406 | ERROR | ml_predictor | Exercise prediction error: Found array with 0 feature(s) (shape=(1, 0)) while a minimum of 1 is required by DecisionTreeClassifier.
+Traceback (most recent call last):
+  File "C:\Users\Universal Computer\Desktop\fypbackend\ml\predictor.py", line 103, in predict_exercise
+    prediction = self.exercise_model.predict(encoded)
+  File "C:\Users\Universal Computer\Desktop\fypbackend\env\Lib\site-packages\sklearn\tree\_classes.py", line 530, in predict
+    X = self._validate_X_predict(X, check_input)
+  File "C:\Users\Universal Computer\Desktop\fypbackend\env\Lib\site-packages\sklearn\tree\_classes.py", line 489, in _validate_X_predict
+    X = validate_data(
+        self,
+    ...<4 lines>...
+        ensure_all_finite=ensure_all_finite,
+    )
+  File "C:\Users\Universal Computer\Desktop\fypbackend\env\Lib\site-packages\sklearn\utils\validation.py", line 2954, in validate_data
+    out = check_array(X, input_name="X", **check_params)
+  File "C:\Users\Universal Computer\Desktop\fypbackend\env\Lib\site-packages\sklearn\utils\validation.py", line 1137, in check_array
+    raise ValueError(
+    ...<3 lines>...
+    )
+ValueError: Found array with 0 feature(s) (shape=(1, 0)) while a minimum of 1 is required by DecisionTreeClassifier.
+2025-12-08 12:31:17,407 | ERROR | recommend_router | Recommendation failed
+Traceback (most recent call last):
+  File "C:\Users\Universal Computer\Desktop\fypbackend\routers\recommend.py", line 27, in recommend
+    exercise = predictor.predict_exercise(payload.gender, payload.goal, payload.bmi_category)
+  File "C:\Users\Universal Computer\Desktop\fypbackend\ml\predictor.py", line 103, in predict_exercise
+    prediction = self.exercise_model.predict(encoded)
+  File "C:\Users\Universal Computer\Desktop\fypbackend\env\Lib\site-packages\sklearn\tree\_classes.py", line 530, in predict
+    X = self._validate_X_predict(X, check_input)
+  File "C:\Users\Universal Computer\Desktop\fypbackend\env\Lib\site-packages\sklearn\tree\_classes.py", line 489, in _validate_X_predict
+    X = validate_data(
+        self,
+    ...<4 lines>...
+        ensure_all_finite=ensure_all_finite,
+    )
+  File "C:\Users\Universal Computer\Desktop\fypbackend\env\Lib\site-packages\sklearn\utils\validation.py", line 2954, in validate_data
+    out = check_array(X, input_name="X", **check_params)
+  File "C:\Users\Universal Computer\Desktop\fypbackend\env\Lib\site-packages\sklearn\utils\validation.py", line 1137, in check_array
+    raise ValueError(
+    ...<3 lines>...
+    )
+ValueError: Found array with 0 feature(s) (shape=(1, 0)) while a minimum of 1 is required by DecisionTreeClassifier.
+2025-12-08 12:31:17,410 | INFO | app | REQUEST END POST /recommend/ -> 500
+2025-12-08 12:31:17,415 | INFO | app | REQUEST START POST /advice/ from 127.0.0.1
+2025-12-08 12:31:17,418 | INFO | advice_router | Advice request: {'topic': 'protein intake'}
+2025-12-08 12:31:17,419 | INFO | app | REQUEST END POST /advice/ -> 200
+2025-12-08 12:32:49,438 | INFO | app | REQUEST START GET / from 127.0.0.1
+2025-12-08 12:32:49,439 | INFO | app | REQUEST END GET / -> 200
+2025-12-08 12:32:49,443 | INFO | app | REQUEST START POST /bmi/ from 127.0.0.1
+2025-12-08 12:32:49,444 | INFO | bmi_router | Calculating BMI {'height_cm': 175.0, 'weight_kg': 70.0, 'age': 25, 'gender': 'male'}
+2025-12-08 12:32:49,445 | INFO | app | REQUEST END POST /bmi/ -> 200
+2025-12-08 12:32:49,449 | INFO | app | REQUEST START POST /exercise/ from 127.0.0.1
+2025-12-08 12:32:49,451 | INFO | exercise_router | Exercise request: {'gender': 'male', 'goal': 'lose_weight', 'bmi_category': 'normal'}
+2025-12-08 12:32:49,451 | WARNING | ml_predictor | No encoder found for gender
+2025-12-08 12:32:49,452 | WARNING | ml_predictor | No encoder found for goal
+2025-12-08 12:32:49,452 | WARNING | ml_predictor | No encoder found for bmi_category
+2025-12-08 12:32:49,453 | ERROR | ml_predictor | Exercise prediction error: Found array with 0 feature(s) (shape=(1, 0)) while a minimum of 1 is required by DecisionTreeClassifier.
+Traceback (most recent call last):
+  File "C:\Users\Universal Computer\Desktop\fypbackend\ml\predictor.py", line 103, in predict_exercise
+    gender_encoded = gender_map.get(gender, 'Male')
+  File "C:\Users\Universal Computer\Desktop\fypbackend\env\Lib\site-packages\sklearn\tree\_classes.py", line 530, in predict
+    X = self._validate_X_predict(X, check_input)
+  File "C:\Users\Universal Computer\Desktop\fypbackend\env\Lib\site-packages\sklearn\tree\_classes.py", line 489, in _validate_X_predict
+    X = validate_data(
+        self,
+    ...<4 lines>...
+        ensure_all_finite=ensure_all_finite,
+    )
+  File "C:\Users\Universal Computer\Desktop\fypbackend\env\Lib\site-packages\sklearn\utils\validation.py", line 2954, in validate_data
+    out = check_array(X, input_name="X", **check_params)
+  File "C:\Users\Universal Computer\Desktop\fypbackend\env\Lib\site-packages\sklearn\utils\validation.py", line 1137, in check_array
+    raise ValueError(
+    ...<3 lines>...
+    )
+ValueError: Found array with 0 feature(s) (shape=(1, 0)) while a minimum of 1 is required by DecisionTreeClassifier.
+2025-12-08 12:32:49,474 | ERROR | exercise_router | Exercise prediction failed
+Traceback (most recent call last):
+  File "C:\Users\Universal Computer\Desktop\fypbackend\routers\exercise.py", line 26, in predict_exercise
+    pred = predictor.predict_exercise(payload.gender, payload.goal, payload.bmi_category)
+  File "C:\Users\Universal Computer\Desktop\fypbackend\ml\predictor.py", line 103, in predict_exercise
+    gender_encoded = gender_map.get(gender, 'Male')
+  File "C:\Users\Universal Computer\Desktop\fypbackend\env\Lib\site-packages\sklearn\tree\_classes.py", line 530, in predict
+    X = self._validate_X_predict(X, check_input)
+  File "C:\Users\Universal Computer\Desktop\fypbackend\env\Lib\site-packages\sklearn\tree\_classes.py", line 489, in _validate_X_predict
+    X = validate_data(
+        self,
+    ...<4 lines>...
+        ensure_all_finite=ensure_all_finite,
+    )
+  File "C:\Users\Universal Computer\Desktop\fypbackend\env\Lib\site-packages\sklearn\utils\validation.py", line 2954, in validate_data
+    out = check_array(X, input_name="X", **check_params)
+  File "C:\Users\Universal Computer\Desktop\fypbackend\env\Lib\site-packages\sklearn\utils\validation.py", line 1137, in check_array
+    raise ValueError(
+    ...<3 lines>...
+    )
+ValueError: Found array with 0 feature(s) (shape=(1, 0)) while a minimum of 1 is required by DecisionTreeClassifier.
+2025-12-08 12:32:49,476 | INFO | app | REQUEST END POST /exercise/ -> 500
+2025-12-08 12:32:49,480 | INFO | app | REQUEST START POST /meal/ from 127.0.0.1
+2025-12-08 12:32:49,481 | INFO | meal_router | Meal request: {'gender': 'female', 'goal': 'gain_muscle', 'bmi_category': 'normal'}
+2025-12-08 12:32:49,481 | WARNING | ml_predictor | No encoder found for gender
+2025-12-08 12:32:49,481 | WARNING | ml_predictor | No encoder found for goal
+2025-12-08 12:32:49,481 | WARNING | ml_predictor | No encoder found for bmi_category
+2025-12-08 12:32:49,482 | ERROR | ml_predictor | Meal prediction error: Found array with 0 feature(s) (shape=(1, 0)) while a minimum of 1 is required by DecisionTreeClassifier.
+Traceback (most recent call last):
+  File "C:\Users\Universal Computer\Desktop\fypbackend\ml\predictor.py", line 127, in predict_meal
+    Args:
+    
+  File "C:\Users\Universal Computer\Desktop\fypbackend\env\Lib\site-packages\sklearn\tree\_classes.py", line 530, in predict
+    X = self._validate_X_predict(X, check_input)
+  File "C:\Users\Universal Computer\Desktop\fypbackend\env\Lib\site-packages\sklearn\tree\_classes.py", line 489, in _validate_X_predict
+    X = validate_data(
+        self,
+    ...<4 lines>...
+        ensure_all_finite=ensure_all_finite,
+    )
+  File "C:\Users\Universal Computer\Desktop\fypbackend\env\Lib\site-packages\sklearn\utils\validation.py", line 2954, in validate_data
+    out = check_array(X, input_name="X", **check_params)
+  File "C:\Users\Universal Computer\Desktop\fypbackend\env\Lib\site-packages\sklearn\utils\validation.py", line 1137, in check_array
+    raise ValueError(
+    ...<3 lines>...
+    )
+ValueError: Found array with 0 feature(s) (shape=(1, 0)) while a minimum of 1 is required by DecisionTreeClassifier.
+2025-12-08 12:32:49,486 | ERROR | meal_router | Meal prediction failed
+Traceback (most recent call last):
+  File "C:\Users\Universal Computer\Desktop\fypbackend\routers\meal.py", line 26, in predict_meal
+    pred = predictor.predict_meal(payload.gender, payload.goal, payload.bmi_category)
+  File "C:\Users\Universal Computer\Desktop\fypbackend\ml\predictor.py", line 127, in predict_meal
+    Args:
+    
+  File "C:\Users\Universal Computer\Desktop\fypbackend\env\Lib\site-packages\sklearn\tree\_classes.py", line 530, in predict
+    X = self._validate_X_predict(X, check_input)
+  File "C:\Users\Universal Computer\Desktop\fypbackend\env\Lib\site-packages\sklearn\tree\_classes.py", line 489, in _validate_X_predict
+    X = validate_data(
+        self,
+    ...<4 lines>...
+        ensure_all_finite=ensure_all_finite,
+    )
+  File "C:\Users\Universal Computer\Desktop\fypbackend\env\Lib\site-packages\sklearn\utils\validation.py", line 2954, in validate_data
+    out = check_array(X, input_name="X", **check_params)
+  File "C:\Users\Universal Computer\Desktop\fypbackend\env\Lib\site-packages\sklearn\utils\validation.py", line 1137, in check_array
+    raise ValueError(
+    ...<3 lines>...
+    )
+ValueError: Found array with 0 feature(s) (shape=(1, 0)) while a minimum of 1 is required by DecisionTreeClassifier.
+2025-12-08 12:32:49,488 | INFO | app | REQUEST END POST /meal/ -> 500
+2025-12-08 12:32:49,491 | INFO | app | REQUEST START POST /recommend/ from 127.0.0.1
+2025-12-08 12:32:49,543 | INFO | recommend_router | Recommend request: {'gender': 'male', 'goal': 'improve_fitness', 'bmi_category': 'overweight'}
+2025-12-08 12:32:49,543 | WARNING | ml_predictor | No encoder found for gender
+2025-12-08 12:32:49,543 | WARNING | ml_predictor | No encoder found for goal
+2025-12-08 12:32:49,544 | WARNING | ml_predictor | No encoder found for bmi_category
+2025-12-08 12:32:49,544 | ERROR | ml_predictor | Exercise prediction error: Found array with 0 feature(s) (shape=(1, 0)) while a minimum of 1 is required by DecisionTreeClassifier.
+Traceback (most recent call last):
+  File "C:\Users\Universal Computer\Desktop\fypbackend\ml\predictor.py", line 103, in predict_exercise
+    gender_encoded = gender_map.get(gender, 'Male')
+  File "C:\Users\Universal Computer\Desktop\fypbackend\env\Lib\site-packages\sklearn\tree\_classes.py", line 530, in predict
+    X = self._validate_X_predict(X, check_input)
+  File "C:\Users\Universal Computer\Desktop\fypbackend\env\Lib\site-packages\sklearn\tree\_classes.py", line 489, in _validate_X_predict
+    X = validate_data(
+        self,
+    ...<4 lines>...
+        ensure_all_finite=ensure_all_finite,
+    )
+  File "C:\Users\Universal Computer\Desktop\fypbackend\env\Lib\site-packages\sklearn\utils\validation.py", line 2954, in validate_data
+    out = check_array(X, input_name="X", **check_params)
+  File "C:\Users\Universal Computer\Desktop\fypbackend\env\Lib\site-packages\sklearn\utils\validation.py", line 1137, in check_array
+    raise ValueError(
+    ...<3 lines>...
+    )
+ValueError: Found array with 0 feature(s) (shape=(1, 0)) while a minimum of 1 is required by DecisionTreeClassifier.
+2025-12-08 12:32:49,546 | ERROR | recommend_router | Recommendation failed
+Traceback (most recent call last):
+  File "C:\Users\Universal Computer\Desktop\fypbackend\routers\recommend.py", line 27, in recommend
+    exercise = predictor.predict_exercise(payload.gender, payload.goal, payload.bmi_category)
+  File "C:\Users\Universal Computer\Desktop\fypbackend\ml\predictor.py", line 103, in predict_exercise
+    gender_encoded = gender_map.get(gender, 'Male')
+  File "C:\Users\Universal Computer\Desktop\fypbackend\env\Lib\site-packages\sklearn\tree\_classes.py", line 530, in predict
+    X = self._validate_X_predict(X, check_input)
+  File "C:\Users\Universal Computer\Desktop\fypbackend\env\Lib\site-packages\sklearn\tree\_classes.py", line 489, in _validate_X_predict
+    X = validate_data(
+        self,
+    ...<4 lines>...
+        ensure_all_finite=ensure_all_finite,
+    )
+  File "C:\Users\Universal Computer\Desktop\fypbackend\env\Lib\site-packages\sklearn\utils\validation.py", line 2954, in validate_data
+    out = check_array(X, input_name="X", **check_params)
+  File "C:\Users\Universal Computer\Desktop\fypbackend\env\Lib\site-packages\sklearn\utils\validation.py", line 1137, in check_array
+    raise ValueError(
+    ...<3 lines>...
+    )
+ValueError: Found array with 0 feature(s) (shape=(1, 0)) while a minimum of 1 is required by DecisionTreeClassifier.
+2025-12-08 12:32:49,548 | INFO | app | REQUEST END POST /recommend/ -> 500
+2025-12-08 12:32:49,555 | INFO | app | REQUEST START POST /advice/ from 127.0.0.1
+2025-12-08 12:32:49,556 | INFO | advice_router | Advice request: {'topic': 'protein intake'}
+2025-12-08 12:32:49,556 | INFO | app | REQUEST END POST /advice/ -> 200
+2025-12-08 12:33:37,104 | INFO | app | REQUEST START GET / from 127.0.0.1
+2025-12-08 12:33:37,107 | INFO | app | REQUEST END GET / -> 200
+2025-12-08 12:33:37,111 | INFO | app | REQUEST START POST /bmi/ from 127.0.0.1
+2025-12-08 12:33:37,112 | INFO | bmi_router | Calculating BMI {'height_cm': 175.0, 'weight_kg': 70.0, 'age': 25, 'gender': 'male'}
+2025-12-08 12:33:37,113 | INFO | app | REQUEST END POST /bmi/ -> 200
+2025-12-08 12:33:37,118 | INFO | app | REQUEST START POST /exercise/ from 127.0.0.1
+2025-12-08 12:33:37,120 | INFO | exercise_router | Exercise request: {'gender': 'male', 'goal': 'lose_weight', 'bmi_category': 'normal'}
+2025-12-08 12:33:37,121 | INFO | ml_predictor | Loading models from C:\Users\Universal Computer\Desktop\fypbackend\ml\models
+2025-12-08 12:33:38,751 | INFO | ml_predictor | Exercise model loaded successfully
+2025-12-08 12:33:38,753 | INFO | ml_predictor | Meal model loaded successfully
+2025-12-08 12:33:38,754 | INFO | ml_predictor | Encoders loaded successfully
+2025-12-08 12:33:38,755 | INFO | ml_predictor | Mapping: male->Male, lose_weight->fat_burn, normal->Normal weight
+2025-12-08 12:33:38,759 | INFO | ml_predictor | Exercise prediction: Moderate cardio, Strength training, and 5000 steps walking
+2025-12-08 12:33:38,760 | INFO | app | REQUEST END POST /exercise/ -> 200
+2025-12-08 12:33:38,766 | INFO | app | REQUEST START POST /meal/ from 127.0.0.1
+2025-12-08 12:33:38,768 | INFO | meal_router | Meal request: {'gender': 'female', 'goal': 'gain_muscle', 'bmi_category': 'normal'}
+2025-12-08 12:33:38,768 | INFO | ml_predictor | Mapping: female->Female, gain_muscle->muscle_gain, normal->Normal weight
+2025-12-08 12:33:38,770 | INFO | ml_predictor | Meal prediction: Balanced diet with moderate protein and carbohydrates: Chicken breast, brown rice, spinach, eggs, apple
+2025-12-08 12:33:38,771 | INFO | app | REQUEST END POST /meal/ -> 200
+2025-12-08 12:33:38,775 | INFO | app | REQUEST START POST /recommend/ from 127.0.0.1
+2025-12-08 12:33:38,778 | INFO | recommend_router | Recommend request: {'gender': 'male', 'goal': 'improve_fitness', 'bmi_category': 'overweight'}
+2025-12-08 12:33:38,779 | INFO | ml_predictor | Mapping: male->Male, improve_fitness->fat_burn, overweight->Overweight
+2025-12-08 12:33:38,780 | INFO | ml_predictor | Exercise prediction: High-intensity interval training (HIIT), Cardio, and 8000 steps walking
+2025-12-08 12:33:38,781 | INFO | ml_predictor | Mapping: male->Male, improve_fitness->fat_burn, overweight->Overweight
+2025-12-08 12:33:38,782 | INFO | ml_predictor | Meal prediction: Low-carb, high-fiber diet: Avocado, grilled fish, broccoli, almonds, leafy greens
+2025-12-08 12:33:38,783 | INFO | app | REQUEST END POST /recommend/ -> 200
+2025-12-08 12:33:38,787 | INFO | app | REQUEST START POST /advice/ from 127.0.0.1
+2025-12-08 12:33:38,789 | INFO | advice_router | Advice request: {'topic': 'protein intake'}
+2025-12-08 12:33:38,790 | INFO | app | REQUEST END POST /advice/ -> 200
+2025-12-08 12:35:20,648 | INFO | ml_predictor | Loading models from C:\Users\Universal Computer\Desktop\fypbackend\ml\models
+2025-12-08 12:35:22,305 | INFO | ml_predictor | Exercise model loaded successfully
+2025-12-08 12:35:22,306 | INFO | ml_predictor | Meal model loaded successfully
+2025-12-08 12:35:22,307 | INFO | ml_predictor | Encoders loaded successfully
+2025-12-08 12:35:22,308 | INFO | ml_predictor | Mapping: male->Male, lose_weight->fat_burn, normal->Normal weight
+2025-12-08 12:35:22,310 | INFO | ml_predictor | Exercise prediction: Moderate cardio, Strength training, and 5000 steps walking
+2025-12-08 12:35:46,965 | INFO | app | REQUEST START GET / from 127.0.0.1
+2025-12-08 12:35:46,967 | INFO | app | REQUEST END GET / -> 200
+2025-12-08 12:35:46,972 | INFO | app | REQUEST START POST /bmi/ from 127.0.0.1
+2025-12-08 12:35:46,975 | INFO | bmi_router | Calculating BMI {'height_cm': 175.0, 'weight_kg': 70.0, 'age': 25, 'gender': 'male'}
+2025-12-08 12:35:46,977 | INFO | app | REQUEST END POST /bmi/ -> 200
+2025-12-08 12:35:46,986 | INFO | app | REQUEST START POST /exercise/ from 127.0.0.1
+2025-12-08 12:35:46,989 | INFO | exercise_router | Exercise request: {'gender': 'male', 'goal': 'lose_weight', 'bmi_category': 'normal'}
+2025-12-08 12:35:46,989 | INFO | ml_predictor | Loading models from C:\Users\Universal Computer\Desktop\fypbackend\ml\models
+2025-12-08 12:35:48,555 | INFO | ml_predictor | Exercise model loaded successfully
+2025-12-08 12:35:48,557 | INFO | ml_predictor | Meal model loaded successfully
+2025-12-08 12:35:48,558 | INFO | ml_predictor | Encoders loaded successfully
+2025-12-08 12:35:48,558 | INFO | ml_predictor | Mapping: male->Male, lose_weight->fat_burn, normal->Normal weight
+2025-12-08 12:35:48,560 | INFO | ml_predictor | Exercise prediction: Moderate cardio, Strength training, and 5000 steps walking
+2025-12-08 12:35:48,561 | INFO | app | REQUEST END POST /exercise/ -> 200
+2025-12-08 12:35:48,565 | INFO | app | REQUEST START POST /meal/ from 127.0.0.1
+2025-12-08 12:35:48,567 | INFO | meal_router | Meal request: {'gender': 'female', 'goal': 'gain_muscle', 'bmi_category': 'normal'}
+2025-12-08 12:35:48,567 | INFO | ml_predictor | Mapping: female->Female, gain_muscle->muscle_gain, normal->Normal weight
+2025-12-08 12:35:48,568 | INFO | ml_predictor | Meal prediction: Balanced diet with moderate protein and carbohydrates: Chicken breast, brown rice, spinach, eggs, apple
+2025-12-08 12:35:48,568 | INFO | app | REQUEST END POST /meal/ -> 200
+2025-12-08 12:35:48,576 | INFO | app | REQUEST START POST /recommend/ from 127.0.0.1
+2025-12-08 12:35:48,579 | INFO | recommend_router | Recommend request: {'gender': 'male', 'goal': 'improve_fitness', 'bmi_category': 'overweight'}
+2025-12-08 12:35:48,579 | INFO | ml_predictor | Mapping: male->Male, improve_fitness->fat_burn, overweight->Overweight
+2025-12-08 12:35:48,580 | INFO | ml_predictor | Exercise prediction: High-intensity interval training (HIIT), Cardio, and 8000 steps walking
+2025-12-08 12:35:48,580 | INFO | ml_predictor | Mapping: male->Male, improve_fitness->fat_burn, overweight->Overweight
+2025-12-08 12:35:48,581 | INFO | ml_predictor | Meal prediction: Low-carb, high-fiber diet: Avocado, grilled fish, broccoli, almonds, leafy greens
+2025-12-08 12:35:48,581 | INFO | app | REQUEST END POST /recommend/ -> 200
+2025-12-08 12:35:48,586 | INFO | app | REQUEST START POST /advice/ from 127.0.0.1
+2025-12-08 12:35:48,590 | INFO | advice_router | Advice request: {'topic': 'protein intake'}
+2025-12-08 12:35:48,592 | INFO | app | REQUEST END POST /advice/ -> 200
+2025-12-08 14:19:28,746 | INFO | app | REQUEST START GET /docs from 127.0.0.1
+2025-12-08 14:19:28,751 | INFO | app | REQUEST END GET /docs -> 200
+2025-12-08 14:19:31,634 | INFO | app | REQUEST START GET /openapi.json from 127.0.0.1
+2025-12-08 14:19:31,653 | INFO | app | REQUEST END GET /openapi.json -> 200
+2025-12-09 10:49:49,783 | INFO | app | REQUEST START GET /docs from 10.135.53.73
+2025-12-09 10:49:49,785 | INFO | app | REQUEST END GET /docs -> 200
+2025-12-09 10:49:53,068 | INFO | app | REQUEST START GET /openapi.json from 10.135.53.73
+2025-12-09 10:49:53,101 | INFO | app | REQUEST END GET /openapi.json -> 200
+2025-12-09 10:50:09,012 | INFO | app | REQUEST START GET /docs from 127.0.0.1
+2025-12-09 10:50:09,012 | INFO | app | REQUEST END GET /docs -> 200
+2025-12-09 10:50:19,522 | INFO | app | REQUEST START GET /docs from 10.135.53.73
+2025-12-09 10:50:19,524 | INFO | app | REQUEST END GET /docs -> 200
+2025-12-09 10:50:19,798 | INFO | app | REQUEST START GET /openapi.json from 10.135.53.73
+2025-12-09 10:50:19,799 | INFO | app | REQUEST END GET /openapi.json -> 200
+2025-12-09 10:50:21,449 | INFO | app | REQUEST START GET /openapi.json from 127.0.0.1
+2025-12-09 10:50:21,450 | INFO | app | REQUEST END GET /openapi.json -> 200
+2025-12-09 10:58:49,039 | INFO | app | REQUEST START GET / from 127.0.0.1
+2025-12-09 10:58:49,046 | INFO | app | REQUEST END GET / -> 200
+2025-12-09 10:58:49,097 | INFO | app | REQUEST START GET /favicon.ico from 127.0.0.1
+2025-12-09 10:58:49,098 | INFO | app | REQUEST END GET /favicon.ico -> 404
+2025-12-09 11:00:01,868 | INFO | app | REQUEST START POST /bmi from 127.0.0.1
+2025-12-09 11:00:01,869 | INFO | app | REQUEST END POST /bmi -> 307
+2025-12-09 11:04:59,213 | INFO | app | REQUEST START POST /bmi from 127.0.0.1
+2025-12-09 11:04:59,213 | INFO | app | REQUEST END POST /bmi -> 307
+2025-12-09 11:05:28,792 | INFO | app | REQUEST START GET / from 127.0.0.1
+2025-12-09 11:05:28,794 | INFO | app | REQUEST END GET / -> 200
+2025-12-09 11:09:31,682 | INFO | app | REQUEST START GET / from 127.0.0.1
+2025-12-09 11:09:31,687 | INFO | app | REQUEST END GET / -> 200
+2025-12-09 11:09:31,719 | INFO | app | REQUEST START GET /favicon.ico from 127.0.0.1
+2025-12-09 11:09:31,721 | INFO | app | REQUEST END GET /favicon.ico -> 404
+2025-12-09 11:10:17,370 | INFO | app | REQUEST START POST /bmi from 127.0.0.1
+2025-12-09 11:10:17,371 | INFO | app | REQUEST END POST /bmi -> 307
+2025-12-09 11:16:47,124 | INFO | app | REQUEST START POST /bmi/ from 127.0.0.1
+2025-12-09 11:16:47,128 | INFO | bmi_router | Calculating BMI {'height_cm': 176.0, 'weight_kg': 49.0, 'age': 22, 'gender': 'Male'}
+2025-12-09 11:16:47,129 | INFO | app | REQUEST END POST /bmi/ -> 200
+2025-12-09 11:46:00,938 | INFO | app | REQUEST START GET / from 127.0.0.1
+2025-12-09 11:46:00,944 | INFO | app | REQUEST END GET / -> 200
+2025-12-09 13:33:02,309 | INFO | app | REQUEST START GET / from 127.0.0.1
+2025-12-09 13:33:02,338 | INFO | app | REQUEST END GET / -> 200
+2025-12-09 13:35:41,078 | INFO | app | REQUEST START GET / from 127.0.0.1
+2025-12-09 13:35:41,080 | INFO | app | REQUEST END GET / -> 200
+2025-12-09 13:35:41,089 | INFO | app | REQUEST START GET / from 127.0.0.1
+2025-12-09 13:35:41,096 | INFO | app | REQUEST END GET / -> 200
+2025-12-09 13:35:41,187 | INFO | app | REQUEST START GET /favicon.ico from 127.0.0.1
+2025-12-09 13:35:41,188 | INFO | app | REQUEST END GET /favicon.ico -> 404
+2025-12-09 13:35:46,879 | INFO | app | REQUEST START GET /docs from 127.0.0.1
+2025-12-09 13:35:46,882 | INFO | app | REQUEST END GET /docs -> 200
+2025-12-09 13:35:46,925 | INFO | app | REQUEST START GET /docs from 127.0.0.1
+2025-12-09 13:35:46,926 | INFO | app | REQUEST END GET /docs -> 200
+2025-12-09 13:35:47,575 | INFO | app | REQUEST START GET /openapi.json from 127.0.0.1
+2025-12-09 13:35:47,625 | INFO | app | REQUEST END GET /openapi.json -> 200
+2025-12-09 13:35:47,627 | INFO | app | REQUEST START GET /openapi.json from 127.0.0.1
+2025-12-09 13:35:47,628 | INFO | app | REQUEST END GET /openapi.json -> 200
+2025-12-09 14:53:33,713 | INFO | app | REQUEST START GET / from 10.135.53.73
+2025-12-09 14:53:33,718 | INFO | app | REQUEST END GET / -> 200
+2025-12-09 14:53:33,809 | INFO | app | REQUEST START GET /favicon.ico from 10.135.53.73
+2025-12-09 14:53:33,810 | INFO | app | REQUEST END GET /favicon.ico -> 404
+2025-12-09 14:53:46,671 | INFO | app | REQUEST START GET /docs from 10.135.53.73
+2025-12-09 14:53:46,672 | INFO | app | REQUEST END GET /docs -> 200
+2025-12-09 14:53:46,935 | INFO | app | REQUEST START GET /openapi.json from 10.135.53.73
+2025-12-09 14:53:47,011 | INFO | app | REQUEST END GET /openapi.json -> 200
+2025-12-09 14:54:29,515 | INFO | app | REQUEST START POST /bmi/ from 10.135.49.179
+2025-12-09 14:54:29,537 | INFO | bmi_router | Calculating BMI {'height_cm': 126.0, 'weight_kg': 48.0, 'age': 22, 'gender': 'male'}
+2025-12-09 14:54:29,538 | INFO | app | REQUEST END POST /bmi/ -> 200
+2025-12-09 14:57:28,975 | INFO | app | REQUEST START POST /bmi/ from 10.135.49.179
+2025-12-09 14:57:28,977 | INFO | bmi_router | Calculating BMI {'height_cm': 170.0, 'weight_kg': 69.0, 'age': 22, 'gender': 'male'}
+2025-12-09 14:57:28,978 | INFO | app | REQUEST END POST /bmi/ -> 200
+2025-12-09 14:58:50,759 | INFO | app | REQUEST START GET /docs from 127.0.0.1
+2025-12-09 14:58:50,774 | INFO | app | REQUEST END GET /docs -> 200
+2025-12-09 14:58:54,282 | INFO | app | REQUEST START GET /openapi.json from 127.0.0.1
+2025-12-09 14:58:54,286 | INFO | app | REQUEST END GET /openapi.json -> 200
+2025-12-09 15:01:26,887 | INFO | app | REQUEST START GET /docs from 127.0.0.1
+2025-12-09 15:01:26,889 | INFO | app | REQUEST END GET /docs -> 200
+2025-12-09 15:01:27,396 | INFO | app | REQUEST START GET /openapi.json from 127.0.0.1
+2025-12-09 15:01:27,398 | INFO | app | REQUEST END GET /openapi.json -> 200
+2025-12-09 15:03:51,180 | INFO | app | REQUEST START POST /bmi/ from 127.0.0.1
+2025-12-09 15:03:51,988 | INFO | bmi_router | Calculating BMI {'height_cm': 1.0, 'weight_kg': 1.0, 'age': 5, 'gender': 'string'}
+2025-12-09 15:03:52,056 | INFO | app | REQUEST END POST /bmi/ -> 200
+2025-12-09 15:04:04,748 | INFO | app | REQUEST START GET /.well-known/appspecific/com.chrome.devtools.json from 127.0.0.1
+2025-12-09 15:04:04,751 | INFO | app | REQUEST END GET /.well-known/appspecific/com.chrome.devtools.json -> 404
+2025-12-09 15:05:04,277 | INFO | app | REQUEST START POST /exercise/ from 127.0.0.1
+2025-12-09 15:05:04,285 | INFO | exercise_router | Exercise request: {'gender': 'string', 'goal': 'string', 'bmi_category': 'string'}
+2025-12-09 15:05:04,289 | INFO | app | REQUEST END POST /exercise/ -> 422
+2025-12-09 15:05:49,388 | INFO | app | REQUEST START POST /exercise/ from 127.0.0.1
+2025-12-09 15:05:49,390 | INFO | exercise_router | Exercise request: {'gender': 'male', 'goal': 'abc', 'bmi_category': 'obese'}
+2025-12-09 15:05:49,390 | INFO | app | REQUEST END POST /exercise/ -> 422
+2025-12-09 15:06:10,624 | INFO | app | REQUEST START POST /exercise/ from 127.0.0.1
+2025-12-09 15:06:10,625 | INFO | exercise_router | Exercise request: {'gender': 'male', 'goal': 'lose_weight', 'bmi_category': 'obese'}
+2025-12-09 15:06:10,626 | INFO | ml_predictor | Loading models from C:\Users\Administrator\AndroidStudioProjects\fypbackend\ml\models
+2025-12-09 15:06:22,424 | INFO | ml_predictor | Exercise model loaded successfully
+2025-12-09 15:06:22,444 | INFO | ml_predictor | Meal model loaded successfully
+2025-12-09 15:06:22,465 | INFO | ml_predictor | Encoders loaded successfully
+2025-12-09 15:06:22,465 | INFO | ml_predictor | Mapping: male->Male, lose_weight->fat_burn, obese->Obesity
+2025-12-09 15:06:22,501 | INFO | ml_predictor | Exercise prediction: Low-impact cardio, Swimming, and 10000 steps walking
+2025-12-09 15:06:22,503 | INFO | app | REQUEST END POST /exercise/ -> 200
+2025-12-09 15:06:39,871 | INFO | app | REQUEST START GET /docs from 127.0.0.1
+2025-12-09 15:06:39,872 | INFO | app | REQUEST END GET /docs -> 200
+2025-12-09 15:06:40,074 | INFO | app | REQUEST START GET /openapi.json from 127.0.0.1
+2025-12-09 15:06:40,075 | INFO | app | REQUEST END GET /openapi.json -> 200
+2025-12-09 15:06:56,175 | INFO | app | REQUEST START GET /.well-known/appspecific/com.chrome.devtools.json from 127.0.0.1
+2025-12-09 15:06:56,175 | INFO | app | REQUEST END GET /.well-known/appspecific/com.chrome.devtools.json -> 404
+2025-12-09 15:07:05,050 | INFO | app | REQUEST START POST /bmi/ from 127.0.0.1
+2025-12-09 15:07:05,052 | INFO | bmi_router | Calculating BMI {'height_cm': 1.0, 'weight_kg': 1.0, 'age': 5, 'gender': 'string'}
+2025-12-09 15:07:05,053 | INFO | app | REQUEST END POST /bmi/ -> 200
+2025-12-09 15:14:40,414 | INFO | app | REQUEST START GET /docs from 127.0.0.1
+2025-12-09 15:14:40,417 | INFO | app | REQUEST END GET /docs -> 200
+2025-12-09 15:14:40,496 | INFO | app | REQUEST START GET /.well-known/appspecific/com.chrome.devtools.json from 127.0.0.1
+2025-12-09 15:14:40,497 | INFO | app | REQUEST END GET /.well-known/appspecific/com.chrome.devtools.json -> 404
+2025-12-09 15:14:40,764 | INFO | app | REQUEST START GET /openapi.json from 127.0.0.1
+2025-12-09 15:14:40,766 | INFO | app | REQUEST END GET /openapi.json -> 200
+2025-12-09 15:16:12,817 | INFO | app | REQUEST START GET / from 127.0.0.1
+2025-12-09 15:16:12,819 | INFO | app | REQUEST END GET / -> 200
+2025-12-09 15:16:12,872 | INFO | app | REQUEST START GET /favicon.ico from 127.0.0.1
+2025-12-09 15:16:12,873 | INFO | app | REQUEST END GET /favicon.ico -> 404
+2025-12-09 15:16:23,373 | INFO | app | REQUEST START GET /docs from 127.0.0.1
+2025-12-09 15:16:23,374 | INFO | app | REQUEST END GET /docs -> 200
+2025-12-09 15:16:25,935 | INFO | app | REQUEST START GET /openapi.json from 127.0.0.1
+2025-12-09 15:16:25,936 | INFO | app | REQUEST END GET /openapi.json -> 200
