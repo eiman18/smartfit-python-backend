@@ -478,3 +478,30 @@ ValueError: Found array with 0 feature(s) (shape=(1, 0)) while a minimum of 1 is
 2025-12-09 15:16:23,374 | INFO | app | REQUEST END GET /docs -> 200
 2025-12-09 15:16:25,935 | INFO | app | REQUEST START GET /openapi.json from 127.0.0.1
 2025-12-09 15:16:25,936 | INFO | app | REQUEST END GET /openapi.json -> 200
+2025-12-09 15:17:19,861 | INFO | app | REQUEST START POST /bmi/ from 10.135.49.179
+2025-12-09 15:17:19,863 | INFO | bmi_router | Calculating BMI {'height_cm': 167.0, 'weight_kg': 48.0, 'age': 22, 'gender': 'male'}
+2025-12-09 15:17:19,864 | INFO | app | REQUEST END POST /bmi/ -> 200
+2025-12-09 15:17:31,632 | INFO | app | REQUEST START POST /exercise/ from 10.135.49.179
+2025-12-09 15:17:31,655 | INFO | exercise_router | Exercise request: {'gender': 'Female', 'goal': 'muscle_gain', 'bmi_category': 'underweight'}
+2025-12-09 15:17:31,655 | INFO | ml_predictor | Loading models from C:\Users\Administrator\AndroidStudioProjects\fypbackend\ml\models
+2025-12-09 15:17:33,258 | INFO | ml_predictor | Exercise model loaded successfully
+2025-12-09 15:17:33,259 | INFO | ml_predictor | Meal model loaded successfully
+2025-12-09 15:17:33,259 | INFO | ml_predictor | Encoders loaded successfully
+2025-12-09 15:17:33,259 | INFO | ml_predictor | Mapping: Female->Female, muscle_gain->muscle_gain, underweight->Underweight
+2025-12-09 15:17:33,261 | INFO | ml_predictor | Exercise prediction: Light weightlifting, Yoga, and 2000 steps walking
+2025-12-09 15:17:33,262 | INFO | app | REQUEST END POST /exercise/ -> 200
+2025-12-09 15:17:43,028 | INFO | app | REQUEST START POST /recommend/ from 10.135.49.179
+2025-12-09 15:17:43,080 | INFO | recommend_router | Recommend request: {'gender': 'Female', 'goal': 'muscle_gain', 'bmi_category': 'underweight'}
+2025-12-09 15:17:43,081 | INFO | ml_predictor | Mapping: Female->Female, muscle_gain->muscle_gain, underweight->Underweight
+2025-12-09 15:17:43,081 | INFO | ml_predictor | Exercise prediction: Light weightlifting, Yoga, and 2000 steps walking
+2025-12-09 15:17:43,081 | INFO | ml_predictor | Mapping: Female->Female, muscle_gain->muscle_gain, underweight->Underweight
+2025-12-09 15:17:43,082 | INFO | ml_predictor | Meal prediction: High-calorie, protein-rich diet: Whole milk, peanut butter, eggs, salmon, sweet potatoes
+2025-12-09 15:17:43,083 | INFO | app | REQUEST END POST /recommend/ -> 200
+2025-12-09 15:17:59,804 | INFO | app | REQUEST START POST /bmi/ from 10.135.49.179
+2025-12-09 15:17:59,805 | INFO | bmi_router | Calculating BMI {'height_cm': 55.0, 'weight_kg': 22.0, 'age': 22, 'gender': 'male'}
+2025-12-09 15:17:59,806 | INFO | app | REQUEST END POST /bmi/ -> 200
+2025-12-09 15:18:08,099 | INFO | app | REQUEST START POST /exercise/ from 10.135.49.179
+2025-12-09 15:18:08,115 | INFO | exercise_router | Exercise request: {'gender': 'Female', 'goal': 'muscle_gain', 'bmi_category': 'obese'}
+2025-12-09 15:18:08,116 | INFO | ml_predictor | Mapping: Female->Female, muscle_gain->muscle_gain, obese->Obesity
+2025-12-09 15:18:08,116 | INFO | ml_predictor | Exercise prediction: Low-impact cardio, Swimming, and 10000 steps walking
+2025-12-09 15:18:08,117 | INFO | app | REQUEST END POST /exercise/ -> 200
